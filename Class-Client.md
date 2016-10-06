@@ -33,7 +33,7 @@ An instance of the Client class provides each of the following attributes:
 
 ## Text Converse
 
-text_converse(text, options = { conversation_token: YOUR_CONVERSATION_TOKEN, token: YOUR_TOKEN, language: YOUR_LANGUAGE })
+text_converse(text, options = { token: YOUR_TOKEN, language=YOUR_LANGUAGE, conversation_token: YOUR_CONVERSATION_TOKEN, memory: YOUR_MEMORY })
 
 Please check [this page](https://github.com/RecastAI/SDK-Ruby/wiki/Build-your-bot) to get more information on how to use this method.
 
