@@ -9,7 +9,7 @@ Start by instantiating a [Client](https://github.com/RecastAI/SDK-Ruby/wiki/Clas
 ```ruby
 require 'recastai'
 
-client = RecastAI:::Client(YOUR_TEXT, YOUR_LANGUAGE)
+client = RecastAI::Client.new(YOUR_TEXT, YOUR_LANGUAGE)
 ```
 
 ## Converse
