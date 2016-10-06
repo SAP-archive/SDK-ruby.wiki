@@ -30,7 +30,7 @@ Use the file_request method of the client, and after a call to our API, we will 
 
 Please note that the length of the audio is limited to 10 seconds by call.
 
-```javascript
+```ruby
 response = client.file_request(YOUR_FILE)
 intent = response.intent()
 datetimes = response.all('datetime')
