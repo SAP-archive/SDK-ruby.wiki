@@ -6,7 +6,7 @@ Each of the following methods corresponds to a Action attribute
 
 | Attributes  | Description                                                   |
 | ----------- |:--------------------------------------------------------------|
-| slug        | String: the slug of the intent                                |
+| slug        | String: the slug of the action                                |
 | done        | Boolean: whether or not the action is completed               |
 | reply       | String: the action's configured reply                         |
 
