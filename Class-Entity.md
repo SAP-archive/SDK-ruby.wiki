@@ -13,31 +13,25 @@ Each of the following methods corresponds to a Entity attribute
 In addition to those methods, more attributes are generated depending of the nature of the entity.
 The full list can be found there: [man.recast.ai](https://man.recast.ai/#list-of-entities)
 
-```javascript
-// With the textConverse method
-client.textConverse(YOUR_TEXT)
-  .then(function(res) {
+```ruby
+# With the text_converse method
+response = client.text_converse(YOUR_TEXT)
 
-    var location = res.get('location')
+location = response.get('location')
 
-    console.log(location.raw)
-  })
+puts location.raw
 
-// With the textRequest method
-client.textRequest(YOUR_TEXT)
-  .then(function(res) {
+# With the text_request method
+response = client.text_converse(YOUR_TEXT)
 
-    var location = res.get('datetime')
+location = response.get('location')
 
-    console.log(location.value)
-  })
+puts location.confidence
 
-// With the fileRequest method
-client.fileRequest(YOUR_FILE)
-  .then(function(res) {
+# With the file_request method
+response = client.text_converse(YOUR_TEXT)
 
-    var location = res.get('person')
+location = response.get('location')
 
-    console.log(location.value)
-  })
+puts location.formatted
 ```
