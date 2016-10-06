@@ -85,13 +85,13 @@ if city.value == 'Paris'
 end
 ```
 
-# Static methods
+# Class methods
 
-The Conversation class provides three static methods
+The Conversation class provides three class methods
 
 ## Set the memory
 
-set_memory(token, conversation_token, key: { attribute: value})
+set_memory(token, conversation_token, key: { attribute: value })
 
 This method allows you to modify the memory of a conversation.
 Please note that you can only set the value that has an existing key in the conversation on the platform.
