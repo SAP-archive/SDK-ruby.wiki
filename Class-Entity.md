@@ -1,8 +1,8 @@
-An instance of the Entity class is instantiated either by the Conversation or the Response constructors.
+An instance of the Entity class is instantiated either by the [Conversation](https://github.com/RecastAI/SDK-ruby/wiki/Class-Conversation) or the [Response](https://github.com/RecastAI/SDK-ruby/wiki/Class-Response) constructors.
 
 # Attributes
 
-Each of the following methods corresponds to a Entity attribute
+Each of the following methods corresponds to an Entity attribute
 
 | Attributes  | Description                                                   |
 | ----------- |:--------------------------------------------------------------|
