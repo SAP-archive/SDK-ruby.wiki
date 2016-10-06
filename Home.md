@@ -21,7 +21,7 @@ gem install 'RecastAI'
 
 ### Classes
 
-This module contains 5 classes, as follows:
+This module contains 7 classes, as follows:
 
 * [Client](https://github.com/RecastAI/SDK-Ruby/wiki/Class-Client) is the client allowing you to make requests.
 * [Response](https://github.com/RecastAI/SDK-Ruby/wiki/Class-Response) wraps the response from a call to [Recast.AI](https://recast.ai) API with the text_request or file_request Client methods. 
