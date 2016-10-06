@@ -1,4 +1,4 @@
-An instance of the Action class is instantiated by the Conversation constructor.
+An instance of the Action class is instantiated by the [Conversation](https://github.com/RecastAI/SDK-python/wiki/Class-Conversation) constructor.
 
 # Attributes
 
