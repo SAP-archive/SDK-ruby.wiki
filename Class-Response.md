@@ -91,4 +91,4 @@ locations = response.all('location')
 | positive?()  |        | Bool: whether or not the sentiment is positive       |
 | neutral?()   |        | Bool: whether or not the sentiment is neutral        |
 | negative?()  |        | Bool: whether or not the sentiment is negative       |
-| negative?()  |        | Bool: whether or not the sentiment is very negative  |
+| vnegative?()  |        | Bool: whether or not the sentiment is very negative  |
