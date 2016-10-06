@@ -98,7 +98,7 @@ response = client.file_request(File.new(File.join(File.dirname(__FILE__), YOUR_F
 # Do your code
 ```
 
-```javascript
+```ruby
 # With optional parameters
 
 response = client.file_request(File.new(File.join(File.dirname(__FILE__), YOUR_FILE)), token: YOUR_TOKEN, language: YOUR_LANGUAGE)
