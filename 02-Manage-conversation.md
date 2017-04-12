@@ -117,7 +117,9 @@ An instance of the Conversation class provides each of the following attributes:
 | entities            | Array[Entity]: the array of entities                |
 | intents             | Array[Intent]: all the matched intents              |
 | conversation\_token | String: the conversation token                      |
+| sentiment           | String: the sentiment of the processed input        |
 | language            | String: the language of the input                   |
+| processing_language | String: the language used to process the input      |
 | version             | String: the version of the json                     |
 | timestamp           | String: the timestamp at the end of the processing  |
 | status              | String: the status of the response                  |
@@ -185,6 +187,15 @@ city = response.get_memory('city')
 if city.raw == 'Paris':
 	# Do your code
 ```
+#### Sentiment helpers
+
+| Method        | Params | Return                                               |
+| ------------- |-------:| :----------------------------------------------------|
+| vpositive?    |        | Bool: whether or not the sentiment is very positive  |
+| positive?     |        | Bool: whether or not the sentiment is positive       |
+| neutral?      |        | Bool: whether or not the sentiment is neutral        |
+| negative?     |        | Bool: whether or not the sentiment is negative       |
+| vnegative?    |        | Bool: whether or not the sentiment is very negative  |
 
 ### Memory Management
 
