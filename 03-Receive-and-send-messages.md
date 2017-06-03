@@ -27,7 +27,7 @@ You can find more details on the message format your bot can send [here](https:/
 
 ```ruby
 require 'sinatra'
-require 'recastai
+require 'recastai'
 
 connect = RecastAI::Connect.new('YOUR_TOKEN')
 
