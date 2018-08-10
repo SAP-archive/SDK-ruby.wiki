@@ -34,6 +34,34 @@ response = build.dialog({type: "text", content: "YOUR_TEXT"}, "YOUR_CONVERSATION
 
 Each time you want to start a conversation, simply call *dialog* with a new conversation_id parameter and the conversation will be created automatically.
 
+#### Optional parameters
+
+The *dialog* method can take optional parameters, like *memory*, *proxy* and *log_level*.
+One or more option can be passed as parameters.
+
+You can pass *memory* object to the method as follows:
+
+```ruby
+response = build.dialog({type: "text", content: "YOUR_TEXT"}, "A_CONVERSATION_ID", nil, memory: {MEMORY_KEY: "MEMORY_VALUE"})
+
+# Do your code
+```
+
+You can also pass *log_level* option as follows:
+
+```ruby
+response = buil.dialog({type: "text", content: "YOUR_TEXT"}, "A_CONVERSATION_ID", nil, log_level: "LOG_LEVEL")
+
+# Do your code
+```
+You can add a *proxy* option as follows:
+
+```ruby
+response = build.dialog({type: "text", content: "YOUR_TEXT"}, "A_CONVERSATION_ID", nil, proxy: { host: '10.100.10.100', port: '8000' })
+
+# Do your code
+```
+
 #### Memory management
 
 Each conversation has an field called 'memory' used to store the data extracted from the input it receives.
