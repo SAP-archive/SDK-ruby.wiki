@@ -27,7 +27,6 @@ We have also changed the name of some methods, so they are more friendly and ref
 | Before          | Now 🚀       |
 | --------------- | ------------ |
 | text\_request     | analyse\_text  |
-| file\_request     | analyse\_file  |
 | text\_converse    | converse\_text |
 | - | converse\_file |
 
