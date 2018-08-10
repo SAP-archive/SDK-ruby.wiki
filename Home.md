@@ -6,7 +6,7 @@ Recast.AI official SDK in Ruby
 
 This module is a wrapper around the [Recast.AI](https://recast.ai) API, and allows you to:
 * [Analyse your text](https://github.com/RecastAI/SDK-Ruby/wiki/01---Analyse-text)
-* [Manage a conversation](https://github.com/RecastAI/SDK-Ruby/wiki/02---Manage-your-conversation)
+* [Manage a conversation](https://github.com/RecastAI/SDK-Ruby/wiki/02-Manage-your-conversation)
 * [Receive and send messages](https://github.com/RecastAI/SDK-Ruby/wiki/03---Receive-and-send-messages)
 
 ## Installation
