@@ -1,6 +1,6 @@
-You can use [Recast.AI](https://recast.ai)'s API to bring your bot to life!
+You can use [SAP Conversational AI](https://cai.tools.sap)'s API to bring your bot to life!
 
-Once you have created your bot on the [platform](https://recast.ai) and built your conversation flow in the **Build** tab, you can use this SDK to make it interact with the world.
+Once you have created your bot on the [platform](https://cai.tools.sap) and built your conversation flow in the **Build** tab, you can use this SDK to make it interact with the world.
 
 Jump at the end of this page if you're looking for more details on the **Conversation** returned by a call to the *dialog* method.
 
@@ -9,14 +9,14 @@ Jump at the end of this page if you're looking for more details on the **Convers
 Start by instantiating either a **Client** or a **Build** object, as shown below:
 
 ```ruby
-require 'recastai'
+require 'sapcai'
 
-client = new RecastAI::Client.new('YOUR_TOKEN')
+client = new Sapcai::Client.new('YOUR_TOKEN')
 request = client.request
 
 # ...is the same as...
 
-request = RecastAI::Request.new('YOUR_TOKEN')
+request = Sapcai::Request.new('YOUR_TOKEN')
 ```
 
 
@@ -106,7 +106,7 @@ The message object contains the following attributes:
 | type                | String: the type of the message                     |
 | content             | String|Object: the content of the message             |
 
-For more information about message types and formats, see [Bot Connector doc](https://recast.ai/docs/structured-messages).
+For more information about message types and formats, see [Bot Connector doc](https://cai.tools.sap/docs/structured-messages).
 
 ##### NLP attributes
 
@@ -120,9 +120,70 @@ The NPL object contains the following attributes:
 | act         | String: the act of the processed sentence           |
 | type        | String: the type of the processed sentence          |
 | sentiment   | String: the sentiment of the processed sentence     |
-| entities    | Object[Key: String (Entity Name), Value: [Entity](https://github.com/RecastAI/SDK-NodeJS/wiki/Class-Entity)]: the array of entities                |
+| entities    | Object[Key: String (Entity Name), Value: [Entity](https://github.com/Sapcai/SDK-NodeJS/wiki/Class-Entity)]: the array of entities                |
 | processing_language    | String: the language used to process the input                   |
 | language    | String: the language of the input                   |
 | version     | String: the version of the json                     |
 | timestamp   | String: the timestamp at the end of the processing  |
 | status      | String: the status of the response                  |
+
+## Conversation management
+
+The build client provides several methods to manage you conversations. This API requires the bot version that should be targeted. If versioning is not enabled in the bot, `v1` should be passed. Otherwise, see our [versioning documentation](https://cai.tools.sap/docs/concepts/versioning) for more information.
+
+#### get_conversation
+| Parameters          | Type                                                      |
+| -----------         | :---------------------------------------------------------|
+| user                | String: your user slug or id                              |
+| bot                 | String: your bot slug or id                               |
+| version             | String: you bot's version; `v1` if versioning not enabled |
+| conversationId      | String: the conversation id                               |
+
+This method returns a Conversation object.
+
+Usage:
+```ruby
+response = build.get_conversation("USER_SLUG", "BOT_SLUG", "VERSION_SLUG", "A_CONVERSATION_ID")
+
+# Do your code
+```
+
+#### update_conversation
+| Parameters          | Type                                                      |
+| -----------         | :---------------------------------------------------------|
+| user                | String: your user slug or id                              |
+| bot                 | String: your bot slug or id                               |
+| version             | String: you bot's version; `v1` if versioning not enabled |
+| conversationId      | String: the conversation id                               |
+| opts                | Hash: the conversation attributes                         |
+
+The `opts` hash can contain the following keys:
+- memory
+- skill\_occurences
+- language
+
+This method returns a Conversation object.
+
+Usage:
+```ruby
+response = build.update_conversation("USER_SLUG", "BOT_SLUG", "VERSION_SLUG", "A_CONVERSATION_ID", { language: "en"})
+
+# Do your code
+```
+
+#### delete_conversation
+| Parameters          | Type                                                      |
+| -----------         | :---------------------------------------------------------|
+| user                | String: your user slug or id                              |
+| bot                 | String: your bot slug or id                               |
+| version             | String: you bot's version; `v1` if versioning not enabled |
+| conversationId      | String: the conversation id                               |
+
+This method returns true if the conversation is properly deleted.
+
+Usage:
+```ruby
+response = build.delete_conversation("USER_SLUG", "BOT_SLUG", "VERSION_SLUG", "A_CONVERSATION_ID")
+
+# Do your code
+```
