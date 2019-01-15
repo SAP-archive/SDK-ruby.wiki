@@ -1,35 +1,35 @@
-You can use the [Bot Connector](https://man.recast.ai) API to connect your bot to multiple channels, such as **Messenger**, **Slack** or **Kik**.
+You can use the [Bot Connector API](https://cai.tools.sap/docs/api-reference) to connect your bot to multiple channels, such as **Messenger**, **Slack** or **Kik**.
 
-Once you've connected your bot to channels on the [platform](https://recast.ai), you can use this SDK to receive and send messages.
+Once you've connected your bot to channels on the [platform](https://cai.tools.sap), you can use this SDK to receive and send messages.
 
 ## Usage
 
 Start by instantiating either a **Client** or a **Connect** object, as shown below:
 
 ```ruby
-require 'recastai'
+require 'sapcai'
 
-client = new RecastAI::Client.new('YOUR_TOKEN')
+client = new Sapcai::Client.new('YOUR_TOKEN')
 connect = client.connect
 
 # ...is the same as...
 
-connect = RecastAI::Connect.new('YOUR_TOKEN')
+connect = Sapcai::Connect.new('YOUR_TOKEN')
 ```
 
 ### Connect
 
 You can now connect your bot, access all incoming messages and send replies accordingly.
 
-You can find more details on the message format your bot can send [here](https://github.com/RecastAI/SDK-Ruby/wiki/04---Message-payload).
+You can find more details on the message format your bot can send [here](https://github.com/Sapcai/SDK-Ruby/wiki/04---Message-payload).
 
 ##### Sinatra
 
 ```ruby
 require 'sinatra'
-require 'recastai'
+require 'sapcai'
 
-connect = RecastAI::Connect.new('YOUR_TOKEN')
+connect = Sapcai::Connect.new('YOUR_TOKEN')
 
 post '/' do
 	connect.handle_message(request) do |message|
@@ -47,15 +47,15 @@ post '/' do
 end
 ```
 
-### Connect with [Recast.AI](https://recast.ai)
+### Connect with [SAP Conversational AI](https://cai.tools.sap)
 
-This is a small example using both the **Connect** and the **Request** APIs to receive messages from a channel, send the content to [Recast.AI](https://recast.ai) to get back the bot reply, and send it back to the channel.
+This is a small example using both the **Connect** and the **Request** APIs to receive messages from a channel, send the content to [SAP Conversational AI](https://cai.tools.sap) to get back the bot reply, and send it back to the channel.
 
 ```ruby
 require 'sinatra'
-require 'recastai
+require 'sapcai
 
-client = RecastAI::Client.new('YOUR_TOKEN')
+client = Sapcai::Client.new('YOUR_TOKEN')
 
 post '/' do
 	client.connect.handle_message(request) do |message|
@@ -70,7 +70,7 @@ post '/' do
 
 		# If it's a text message...
 		if type == 'text'
-			# ...make a request to Recast.AI to get the bot reply...
+			# ...make a request to SAP Conversational AI to get the bot reply...
 			response = client.request.converse_text(content, conversation_token)
 
 			# ...extract the reply...
