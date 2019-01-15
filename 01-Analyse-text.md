@@ -1,4 +1,4 @@
-You can use the [Recast.AI](http://recast.ai) API to analyse your text or your audio file, and extract useful information from it.
+You can use the [SAP Conversational AI](http://cai.tools.sap) API to analyse your text or your audio file, and extract useful information from it.
 
 You can jump at the end of this page if you're looking for more details on the **Response** returned by the calls to *analyse_text* and *analyse_file* methods.
 
@@ -7,14 +7,14 @@ You can jump at the end of this page if you're looking for more details on the *
 Start by instantiating either a **Client** or a **Request** object, as shown below:
 
 ```ruby
-require 'recastai'
+require 'sapcai'
 
-client = new RecastAI::Client.new('YOUR_TOKEN')
+client = new Sapcai::Client.new('YOUR_TOKEN')
 request = client.request
 
 # ...is the same as...
 
-request = RecastAI::Request.new('YOUR_TOKEN')
+request = Sapcai::Request.new('YOUR_TOKEN')
 ```
 
 ### Text analysis
@@ -70,7 +70,7 @@ An instance of the Response class provides each of the following attributes:
 | act         | String: the act of the processed sentence           |
 | type        | String: the type of the processed sentence          |
 | sentiment   | String: the sentiment of the processed sentence     |
-| entities    | Array[[Entity](https://github.com/RecastAI/SDK-NodeJS/wiki/Class-Entity)]: the array of entities                |
+| entities    | Array[[Entity](https://github.com/Sapcai/SDK-NodeJS/wiki/Class-Entity)]: the array of entities                |
 | language    | String: the language of the input                   |
 | processing_language | String: the language used to process the input |
 | version     | String: the version of the json                     |
